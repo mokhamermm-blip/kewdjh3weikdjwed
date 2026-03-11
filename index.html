@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>لعبة جدول الضرب</title>
+
+<style>
+
+body{
+margin:0;
+background:black;
+color:white;
+font-family:Arial;
+text-align:center;
+}
+
+.screen{
+width:100%;
+height:100vh;
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+}
+
+.loginBox{
+width:450px;
+padding:40px;
+background:#111;
+border-radius:15px;
+box-shadow:0 0 20px red,0 0 30px lime;
+}
+
+input{
+padding:15px;
+margin:10px;
+width:80%;
+font-size:18px;
+background:#000;
+color:white;
+border:1px solid #555;
+border-radius:8px;
+}
+
+button{
+padding:14px 30px;
+margin:10px;
+font-size:20px;
+background:black;
+color:white;
+border:2px solid red;
+border-radius:10px;
+cursor:pointer;
+animation: glow 2s infinite alternate;
+}
+
+@keyframes glow{
+
+0%{box-shadow:0 0 10px red}
+50%{box-shadow:0 0 20px lime}
+100%{box-shadow:0 0 30px red}
+
+}
+
+.levels{
+display:none;
+flex-wrap:wrap;
+justify-content:center;
+max-width:700px;
+}
+
+.level{
+width:110px;
+height:80px;
+margin:10px;
+}
+
+#game{display:none}
+#lose{display:none}
+#win{display:none}
+
+#question{
+font-size:50px;
+margin:20px;
+}
+
+#timer{
+font-size:30px;
+color:yellow;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="screen" id="login">
+
+<div class="loginBox">
+
+<h1>تسجيل الدخول</h1>
+
+<input id="user" placeholder="User Name">
+<input id="email" placeholder="Email">
+<input id="pass" type="password" placeholder="Password">
+
+<br>
+
+<button onclick="login()">Start Game</button>
+
+<p id="msg"></p>
+
+</div>
+
+</div>
+
+
+<div class="screen levels" id="levels">
+
+<h2>اختر المستوى</h2>
+
+<div id="levelsBox"></div>
+
+</div>
+
+
+<div class="screen" id="game">
+
+<h2 id="levelTitle"></h2>
+
+<div id="timer">10</div>
+
+<div id="question"></div>
+
+<input id="answer" placeholder="الإجابة">
+
+<button onclick="check()">تحقق</button>
+
+</div>
+
+
+<div class="screen" id="lose">
+
+<h1>❌ لقد خسرت</h1>
+
+<button onclick="back()">العودة للمراحل</button>
+
+</div>
+
+
+<div class="screen" id="win">
+
+<h1>🏆 لقد ختمت اللعبة</h1>
+
+</div>
+
+
+<script>
+
+let level=1
+let a,b
+let time=10
+let timer
+
+function login(){
+
+let email=document.getElementById("email").value
+let pass=document.getElementById("pass").value
+
+if(email=="moc123@two.com" && pass=="0102345284"){
+
+document.getElementById("login").style.display="none"
+document.getElementById("levels").style.display="flex"
+
+createLevels()
+
+}else{
+
+document.getElementById("msg").innerHTML="❌ الإيميل أو الباسورد خطأ"
+
+}
+
+}
+
+function createLevels(){
+
+let box=document.getElementById("levelsBox")
+
+for(let i=1;i<=50;i++){
+
+let btn=document.createElement("button")
+
+btn.innerHTML="Level "+i
+btn.className="level"
+
+btn.onclick=function(){startLevel(i)}
+
+box.appendChild(btn)
+
+}
+
+}
+
+function startLevel(l){
+
+level=l
+
+document.getElementById("levels").style.display="none"
+document.getElementById("game").style.display="flex"
+
+document.getElementById("levelTitle").innerHTML="Level "+level
+
+newQuestion()
+
+}
+
+function newQuestion(){
+
+a=Math.floor(Math.random()*10)+1
+b=Math.floor(Math.random()*10)+1
+
+document.getElementById("question").innerHTML=a+" × "+b
+
+time=10
+document.getElementById("timer").innerHTML=time
+
+clearInterval(timer)
+
+timer=setInterval(function(){
+
+time--
+
+document.getElementById("timer").innerHTML=time
+
+if(time<=0){
+
+lose()
+
+}
+
+},1000)
+
+}
+
+function check(){
+
+let ans=document.getElementById("answer").value
+
+if(ans==a*b){
+
+level++
+
+if(level>50){
+
+win()
+
+}else{
+
+startLevel(level)
+
+}
+
+}else{
+
+lose()
+
+}
+
+}
+
+function lose(){
+
+clearInterval(timer)
+
+document.getElementById("game").style.display="none"
+document.getElementById("lose").style.display="flex"
+
+}
+
+function back(){
+
+document.getElementById("lose").style.display="none"
+document.getElementById("levels").style.display="flex"
+
+}
+
+function win(){
+
+document.getElementById("game").style.display="none"
+document.getElementById("win").style.display="flex"
+
+}
+
+</script>
+
+</body>
+</html>
